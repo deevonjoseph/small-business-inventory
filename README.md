@@ -2,6 +2,8 @@
 
 **CIT234 – Data Structures & Algorithms – Final Project**
 
+> **Live website:** https://deevonjoseph.github.io/small-business-inventory/
+
 A simple web application that helps small shops move from pen and paper to a
 digital system for stock and sales, with **undo for the last sale** and a
 **sorted low-stock report**.
@@ -81,6 +83,6 @@ UndoStack (LIFO)
 ## Author
 
 - **Name:** Deevon Joseph
-- **Student ID:** *(add your ID here)*
+- **Student ID:** AL2025016589
 - **Course:** CIT234 – Data Structures & Algorithms
 - **GitHub:** [deevonjoseph](https://github.com/deevonjoseph)
