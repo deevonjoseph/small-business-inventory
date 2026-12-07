@@ -35,7 +35,7 @@
     <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:18px;">
         <div>
             <h1 class="title">The shelf</h1>
-            <p class="lede" style="margin-top:8px;max-width:54ch;">Every row is a node in a doubly linked list, drawn by walking head to tail. Sales push onto the LIFO undo stack beside the log.</p>
+            <p class="lede" style="margin-top:8px;max-width:54ch;">Stock items, record sales, and undo the last sale.</p>
         </div>
         <div class="toolbar">
             <button class="btn" id="btnAdd" type="button">+ Add item</button>
@@ -46,7 +46,6 @@
     <section class="panel">
         <div class="panel__head">
             <h2 class="section-title">Items on hand</h2>
-            <span class="small muted">Rows are drawn by walking the list head&rarr;tail.</span>
         </div>
         <table class="planogram">
             <thead>
@@ -78,7 +77,7 @@
         <section class="panel">
             <div class="panel__head" style="flex-direction:column;align-items:flex-start;gap:2px;">
                 <h2 class="section-title">Undo stack</h2>
-                <span class="small muted">LIFO &mdash; newest sale on top</span>
+                <span class="small muted">Newest sale on top</span>
             </div>
             <div class="panel__body">
                 <ul class="stack-list" id="undoStackList"></ul>
@@ -92,7 +91,7 @@
 <footer class="foot">
     <div class="wrap">
         <span><strong>Deevon Joseph</strong> &middot; AL2025016589 &middot; CIT234 Final Project</span>
-        <span><a href="README.md">README</a> &middot; <a href="https://github.com/deevonjoseph/small-business-inventory" target="_blank" rel="noopener">Source on GitHub</a></span>
+        <span><a href="https://github.com/deevonjoseph/small-business-inventory#readme" target="_blank" rel="noopener">Docs on GitHub</a> &middot; <a href="https://github.com/deevonjoseph/small-business-inventory" target="_blank" rel="noopener">Source</a></span>
     </div>
 </footer>
 
@@ -101,7 +100,7 @@
     <form id="formAdd" method="dialog">
         <div class="dialog__head">
             <h2 class="dialog__title" id="dlgAddTitle">Add item</h2>
-            <p class="dialog__sub">Appends a new node at the tail of the linked list &mdash; O(1).</p>
+            <p class="dialog__sub">Add a new product to the shelf.</p>
         </div>
         <div class="dialog__body">
             <div class="field">
@@ -136,7 +135,7 @@
     <form id="formSale" method="dialog">
         <div class="dialog__head">
             <h2 class="dialog__title" id="dlgSaleTitle">Record a sale</h2>
-            <p class="dialog__sub">Pushes the sale onto the undo stack &mdash; O(1).</p>
+            <p class="dialog__sub">Sold units come off the shelf and can be undone.</p>
         </div>
         <div class="dialog__body">
             <div class="field">

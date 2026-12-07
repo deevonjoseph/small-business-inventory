@@ -385,29 +385,6 @@ a { color: inherit; }
     font-size: .95rem;
 }
 
-/* ---------------------------------------------------------------------
-   11. LEGEND / STRUCTURE CALLOUTS
-   --------------------------------------------------------------------- */
-.legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.card {
-    background: var(--surface);
-    border-radius: var(--r-lg);
-    box-shadow: var(--shadow-sm);
-    padding: 18px;
-}
-.card__name { font-family: var(--font-display); font-size: 1.35rem; text-transform: uppercase; }
-.card__cat {
-    font-size: .72rem; font-weight: 700; letter-spacing: .1em;
-    text-transform: uppercase; color: var(--red); margin-top: 4px;
-}
-.card p { color: var(--ink-2); font-size: .9rem; margin: 9px 0 0; }
-.card .complexity {
-    display: inline-block; margin-top: 12px;
-    font-family: var(--font-display); font-weight: 600; font-size: .95rem;
-    background: var(--cream); padding: 3px 9px; border-radius: var(--r);
-    color: var(--ink);
-}
-
 /* activity log + undo panel */
 .log { list-style: none; margin: 0; padding: 0; }
 .log li {
@@ -439,7 +416,7 @@ a { color: inherit; }
 .stack-empty { color: var(--ink-3); font-size: .9rem; padding: 6px 0; }
 
 /* ---------------------------------------------------------------------
-   12. DIALOGS (replace prompt()) + TOASTS (replace alert())
+   11. DIALOGS (replace prompt()) + TOASTS (replace alert())
    --------------------------------------------------------------------- */
 dialog {
     border: 0; border-radius: var(--r-lg);
@@ -510,7 +487,7 @@ dialog .err {
 @keyframes toast-out { to   { opacity: 0; transform: translateY(6px); } }
 
 /* ---------------------------------------------------------------------
-   13. ALGORITHM RACE (selection vs bubble)
+   12. ALGORITHM RACE (selection vs bubble)
    --------------------------------------------------------------------- */
 .race { display: grid; grid-template-columns: 1fr 1fr; column-gap: 44px; position: relative; }
 .race::before {
@@ -548,7 +525,7 @@ dialog .err {
 }
 
 /* ---------------------------------------------------------------------
-   14. FOOTER
+   13. FOOTER
    --------------------------------------------------------------------- */
 .foot {
     border-top: 1px solid var(--line);
@@ -560,11 +537,10 @@ dialog .err {
 .foot a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; }
 
 /* ---------------------------------------------------------------------
-   15. RESPONSIVE
+   14. RESPONSIVE
    --------------------------------------------------------------------- */
 @media (max-width: 900px) {
     .grid--sidebar { grid-template-columns: 1fr; }
-    .legend { grid-template-columns: 1fr; }
     .race { grid-template-columns: 1fr; column-gap: 0; row-gap: 20px; }
     .race::before { display: none; }
     .race__card:last-child { padding-top: 20px; border-top: 1px solid var(--line); }

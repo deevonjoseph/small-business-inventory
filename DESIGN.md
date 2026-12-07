@@ -13,10 +13,16 @@ general guideline because the product brief pins it.
 
 ## 1. Principles
 
-1. **Rubric-first legibility.** A grader must see the two data structures and
-   the algorithm working, unaided, within seconds of landing on a page.
-2. **The structures are the star.** The linked list, the undo stack, and the
-   selection-vs-bubble comparison are drawn on screen, not just described.
+1. **Rubric-first legibility through live evidence.** A grader must be able to
+   see the two data structures and the algorithm working, unaided, within
+   seconds — the undo-stack panel, the activity log and the sort race *are* the
+   linked list, the LIFO stack and selection sort, drawn on screen rather than
+   described.
+2. **The app is the site; the write-up is the repository.** The website carries
+   only the running tool and its live evidence. Every explanation — structure
+   justifications, algorithm analysis, this design system — lives in the repo
+   (`README.md`, `COMPLEXITY_ANALYSIS.md`, `DESIGN.md`) and is surfaced on the
+   site by a single "Docs on GitHub" footer link.
 3. **A believable shop tool.** It should read like something a small shop could
    actually run, not a classroom toy.
 4. **Static and portable.** No build step, no framework, no server. Works on
@@ -81,13 +87,12 @@ never decorative.
 | **Summary strip** | all | Four flat metrics — Items, Units, Low stock, Undo depth. Low stock renders red. |
 | **Planogram / sorted shelf** | inventory, report | The core table. Each row = one linked-list node. |
 | **Shelf-edge tag** | inventory, report, home | Yellow while healthy, sale-red at/below the low-stock line (qty ≤ 5). |
-| **Structure/algorithm cards** | home | Flat cards; the category line sits *below* the heading, not above it. |
 | **Race panel** | report | Two flat fields split by a centred hairline; live comparison/swap/time counters and a scaled comparison bar per algorithm. |
 | **Undo-stack panel** | inventory | Renders stack top-first, labelled `TOP`. Live evidence of the LIFO structure. |
 | **Activity log** | inventory | Human-readable feed of every action. |
 | **Dialogs** | inventory | `#dlgAdd` (add item) and `#dlgSale` (record sale); native `<dialog>` with an inset padding, no children flush to the edge. |
 | **Toasts** | all | Replace `alert()`. A square status swatch (`::before`) carries ok/err — no coloured left border. |
-| **Footer** | all | Student identity: **Deevon Joseph · AL2025016589 · CIT234 Final Project**, plus README and source links. |
+| **Footer** | all | Student identity: **Deevon Joseph · AL2025016589 · CIT234 Final Project**, plus "Docs on GitHub" and source links. |
 
 ---
 

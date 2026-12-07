@@ -34,11 +34,8 @@
 
     <h1 class="title">Save &amp; load</h1>
     <p class="lede">
-        The shelf is stored in the browser&rsquo;s <code>localStorage</code> and saved
-        automatically after every action, so a refresh keeps it intact. The
-        buttons below take and restore a separate manual <em>snapshot</em> that
-        survives later edits and resets &mdash; so <strong>Save</strong>, change
-        things, then <strong>Load</strong> genuinely steps back.
+        Your shelf saves automatically in this browser. Take a snapshot you can
+        restore any time &mdash; even after later edits or a reset.
     </p>
 
     <div class="grid grid--2" style="margin-top:24px;">
@@ -50,9 +47,8 @@
                     <button class="btn btn--ghost" id="btnLoad" type="button">Load state</button>
                 </div>
                 <p class="muted small" style="margin-top:14px;">
-                    <strong>Save</strong> copies the current list and undo stack to a
-                    snapshot key. <strong>Load</strong> brings that snapshot back and
-                    logs the restore to the activity feed.
+                    <strong>Save</strong> keeps a copy of the current shelf;
+                    <strong>Load</strong> brings it back.
                 </p>
             </div>
         </section>
@@ -75,9 +71,7 @@
                     </div>
                 </div>
                 <p class="muted small" style="margin-top:12px;">
-                    Autosave key <code>inv_sales_demo</code> &middot; snapshot key
-                    <code>inv_sales_demo_snapshot</code>. The JSON below is the live
-                    autosave record.
+                    Live saved record (JSON):
                 </p>
                 <pre id="storageDump" style="max-height:210px;overflow:auto;background:var(--cream);border-radius:var(--r);padding:12px;font-size:.78rem;line-height:1.45;margin:0;"></pre>
             </div>
@@ -100,7 +94,7 @@
 <footer class="foot">
     <div class="wrap">
         <span><strong>Deevon Joseph</strong> &middot; AL2025016589 &middot; CIT234 Final Project</span>
-        <span><a href="README.md">README</a> &middot; <a href="https://github.com/deevonjoseph/small-business-inventory" target="_blank" rel="noopener">Source on GitHub</a></span>
+        <span><a href="https://github.com/deevonjoseph/small-business-inventory#readme" target="_blank" rel="noopener">Docs on GitHub</a> &middot; <a href="https://github.com/deevonjoseph/small-business-inventory" target="_blank" rel="noopener">Source</a></span>
     </div>
 </footer>
 

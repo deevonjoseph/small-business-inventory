@@ -4,6 +4,10 @@
 
 > **Live website:** https://deevonjoseph.github.io/small-business-inventory/
 
+The website is the running app. All project documentation — the data-structure
+justifications, the algorithm analysis and the design system — lives here in
+the repository, not on the site.
+
 A simple web application that helps small shops move from pen and paper to a
 digital system for stock and sales, with **undo for the last sale** and a
 **sorted low-stock report**.
@@ -42,7 +46,7 @@ analysis and the comparison of the two sorting algorithms.
 
 ```
 small-business-inventory/
-├── index.html              Home page (overview + data structures)
+├── index.html              Home page (overview + live shelf)
 ├── inventory.html          Add items, record sales, undo last sale
 ├── report.html             Low-stock report + algorithm comparison
 ├── settings.html           Save / load state

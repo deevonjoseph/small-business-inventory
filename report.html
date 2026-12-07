@@ -35,8 +35,7 @@
     <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:18px;">
         <div>
             <h1 class="title">Low-stock report</h1>
-            <p class="lede" style="margin-top:8px;">Ordered by quantity, lowest first, using selection sort.
-               Items at or below the low-stock line print on sale-red tags.</p>
+            <p class="lede" style="margin-top:8px;">Ordered by quantity, lowest first. Items at or below the low-stock line print on sale-red tags.</p>
         </div>
         <div class="toolbar">
             <button class="btn" id="btnRerun" type="button">Run low-stock re-sort</button>
@@ -46,7 +45,6 @@
     <section class="panel">
         <div class="panel__head">
             <h2 class="section-title">Sorted shelf</h2>
-            <span class="small muted">Copy of the linked list, sorted in place.</span>
         </div>
         <table class="planogram">
             <thead>
@@ -116,27 +114,6 @@
             <div class="race__verdict" id="raceVerdict">
                 Press <strong>Run low-stock re-sort</strong> to race the two algorithms.
             </div>
-            <p class="small muted" style="margin:14px 0 0;">
-                On a shelf this small both sorts finish in well under a millisecond, so the
-                comparison counts are the honest signal &mdash; and they match the Big-O sums
-                exactly: <code>n(n&minus;1)/2</code> comparisons for selection sort, and at
-                most <code>n&minus;1</code> swaps.
-            </p>
-        </div>
-    </section>
-
-    <section class="panel">
-        <div class="panel__head"><h2 class="section-title">Why selection sort wins here</h2></div>
-        <div class="panel__body">
-            <p class="muted" style="max-width:70ch;">
-                Both sorts are O(n&sup2;) and produce an identical order, but selection sort makes
-                at most one swap per pass &mdash; about <strong>n&minus;1 swaps</strong> in total &mdash; while
-                bubble sort keeps swapping out-of-order neighbours, so it does far more writes.
-                Bubble sort&rsquo;s one advantage is its early exit: on already-sorted data it finishes in
-                a single O(n) pass. Selection sort&rsquo;s cost is fixed at O(n&sup2;) comparisons
-                regardless of the input order.
-            </p>
-            <a class="btn btn--ghost" href="https://github.com/deevonjoseph/small-business-inventory/blob/master/COMPLEXITY_ANALYSIS.md" target="_blank" rel="noopener">Full Big-O analysis</a>
         </div>
     </section>
 
@@ -145,7 +122,7 @@
 <footer class="foot">
     <div class="wrap">
         <span><strong>Deevon Joseph</strong> &middot; AL2025016589 &middot; CIT234 Final Project</span>
-        <span><a href="README.md">README</a> &middot; <a href="https://github.com/deevonjoseph/small-business-inventory" target="_blank" rel="noopener">Source on GitHub</a></span>
+        <span><a href="https://github.com/deevonjoseph/small-business-inventory#readme" target="_blank" rel="noopener">Docs on GitHub</a> &middot; <a href="https://github.com/deevonjoseph/small-business-inventory" target="_blank" rel="noopener">Source</a></span>
     </div>
 </footer>
 

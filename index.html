@@ -34,10 +34,7 @@
 
     <h1 class="title">Stock, sales<br>and undo —<br>on one shop counter.</h1>
     <p class="lede">
-        A small shop moves off pen and paper. Every item is a node in a
-        <strong>doubly linked list</strong>, every sale is pushed onto a
-        <strong>LIFO undo stack</strong>, and the low-stock report is produced by
-        <strong>selection sort</strong> — shown on screen working against bubble sort.
+        Stock the shelf, record sales, undo a mistake, then open the low-stock report.
     </p>
 
     <div class="toolbar" style="margin:20px 0 30px;">
@@ -56,52 +53,12 @@
         </div>
     </section>
 
-    <!-- The three structures behind it --------------------------------- -->
-    <h2 class="section-title" style="margin:34px 0 14px;">What makes it work</h2>
-    <div class="legend">
-        <article class="card">
-            <h3 class="card__name">Doubly Linked List</h3>
-            <div class="card__cat">Structure 1</div>
-            <p>Holds every item. Append at the tail is O(1) thanks to the tail
-               pointer; once found, a node unlinks in O(1) because each node
-               knows its neighbours — so the list can be walked both ways.</p>
-            <span class="complexity">append O(1) &middot; find O(n)</span>
-        </article>
-        <article class="card">
-            <h3 class="card__name">Stack — LIFO</h3>
-            <div class="card__cat">Structure 2</div>
-            <p>Undo history. The most recent sale must be the first undone,
-               which is exactly Last-In-First-Out. Push and pop only move a
-               pointer, so both are constant time.</p>
-            <span class="complexity">push O(1) &middot; pop O(1)</span>
-        </article>
-        <article class="card">
-            <h3 class="card__name">Selection Sort</h3>
-            <div class="card__cat">Algorithm</div>
-            <p>Orders the report by quantity, lowest first. It makes one swap per
-               pass, which beats bubble sort on writes — the two are raced
-               head-to-head on the report page.</p>
-            <span class="complexity">O(n&sup2;) &middot; O(n) swaps</span>
-        </article>
-    </div>
-
-    <section class="panel" style="margin-top:30px;">
-        <div class="panel__head"><h2 class="section-title">Written analysis</h2></div>
-        <div class="panel__body" style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;">
-            <p class="muted" style="margin:0;max-width:60ch;">
-                A full Big-O comparison of selection sort against bubble sort,
-                with the justification for each data structure, is in the report.
-            </p>
-            <a class="btn" href="https://github.com/deevonjoseph/small-business-inventory/blob/master/COMPLEXITY_ANALYSIS.md" target="_blank" rel="noopener">Read the complexity analysis</a>
-        </div>
-    </section>
-
 </main>
 
 <footer class="foot">
     <div class="wrap">
         <span><strong>Deevon Joseph</strong> &middot; AL2025016589 &middot; CIT234 Final Project</span>
-        <span><a href="README.md">README</a> &middot; <a href="https://github.com/deevonjoseph/small-business-inventory" target="_blank" rel="noopener">Source on GitHub</a></span>
+        <span><a href="https://github.com/deevonjoseph/small-business-inventory#readme" target="_blank" rel="noopener">Docs on GitHub</a> &middot; <a href="https://github.com/deevonjoseph/small-business-inventory" target="_blank" rel="noopener">Source</a></span>
     </div>
 </footer>
 
