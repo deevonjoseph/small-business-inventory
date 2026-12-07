@@ -3,47 +3,187 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Inventory – Small Business Inventory & Sales</title>
+<title>Inventory – Small Business Inventory &amp; Sales</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F5C518'/%3E%3Crect x='7' y='8' width='18' height='3' rx='1.5' fill='%2316130E'/%3E%3Crect x='7' y='15' width='13' height='3' rx='1.5' fill='%2316130E'/%3E%3Crect x='7' y='22' width='9' height='3' rx='1.5' fill='%23C8102E'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 <script src="script.js" defer></script>
-<script>
-// Wire up the three inventory actions once the page has loaded.
-window.addEventListener('DOMContentLoaded', () => {
-    initPage();
-    document.getElementById('btnAdd').addEventListener('click', addItem);
-    document.getElementById('btnRecordSale').addEventListener('click', recordSale);
-    document.getElementById('btnUndo').addEventListener('click', undoSale);
-});
-</script>
 </head>
 <body>
-<header>
-    <div class="logo">Small Business <span style="color:#2ecc71;">Inventory</span> &amp; Sales</div>
-    <nav class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="report.html">Low-Stock Report</a>
-        <a href="settings.html">Settings</a>
-    </nav>
+
+<header class="band">
+    <div class="band__inner">
+        <a class="brand" href="index.html">
+            <span class="brand__dot" aria-hidden="true"></span>
+            Small Business Inventory &amp; Sales
+            <small>CIT234</small>
+        </a>
+        <nav class="tabs" aria-label="Primary">
+            <a href="index.html">Overview</a>
+            <a href="inventory.html" aria-current="page">Inventory</a>
+            <a href="report.html">Low-Stock Report</a>
+            <a href="settings.html">Settings</a>
+        </nav>
+    </div>
 </header>
 
-<main>
-    <section class="card">
-        <h1>Inventory Management</h1>
-        <p>The table below is rendered by walking the doubly linked list from head to tail.</p>
-        <table>
+<div class="strip">
+    <div class="strip__inner" id="summaryStrip" aria-live="polite"></div>
+</div>
+
+<main class="wrap page">
+
+    <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:18px;">
+        <div>
+            <h1 class="title">The shelf</h1>
+            <p class="lede" style="margin-top:8px;max-width:54ch;">Every row is a node in a doubly linked list, drawn by walking head to tail. Sales push onto the LIFO undo stack beside the log.</p>
+        </div>
+        <div class="toolbar">
+            <button class="btn" id="btnAdd" type="button">+ Add item</button>
+            <button class="btn btn--sale" id="btnRecordSale" type="button">Record sale</button>
+        </div>
+    </div>
+
+    <section class="panel">
+        <div class="panel__head">
+            <h2 class="section-title">Items on hand</h2>
+            <span class="small muted">Rows are drawn by walking the list head&rarr;tail.</span>
+        </div>
+        <table class="planogram">
             <thead>
-                <tr><th>Item</th><th>Qty</th><th>Cost</th></tr>
+                <tr>
+                    <th>#</th>
+                    <th>Item</th>
+                    <th>On hand</th>
+                    <th>Unit cost</th>
+                    <th class="actions">Sell</th>
+                </tr>
             </thead>
             <tbody id="inventoryTableBody"></tbody>
         </table>
-        <div style="margin-top:1rem;">
-            <button class="btn" id="btnAdd">Add Item</button>
-            <button class="btn" id="btnRecordSale" style="background:#2980b9;">Record Sale</button>
-            <button class="btn" id="btnUndo" style="background:#c0392b;">Undo Last Sale</button>
-        </div>
-        <div id="output" class="output"></div>
+        <div id="inventoryEmpty" class="empty" hidden>No items yet. Use <strong>+ Add item</strong> to stock the shelf.</div>
     </section>
+
+    <!-- Activity log + the live undo stack ----------------------------- -->
+    <div class="grid grid--sidebar" style="margin-top:22px;">
+        <section class="panel">
+            <div class="panel__head">
+                <h2 class="section-title">Activity</h2>
+                <button class="btn btn--ghost" id="btnUndo" type="button">Undo last sale</button>
+            </div>
+            <div class="panel__body">
+                <ul class="log" id="activityLog"></ul>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel__head" style="flex-direction:column;align-items:flex-start;gap:2px;">
+                <h2 class="section-title">Undo stack</h2>
+                <span class="small muted">LIFO &mdash; newest sale on top</span>
+            </div>
+            <div class="panel__body">
+                <ul class="stack-list" id="undoStackList"></ul>
+                <p class="stack-empty" id="undoEmpty" hidden>Stack empty &mdash; nothing to undo.</p>
+            </div>
+        </section>
+    </div>
+
 </main>
-<footer>&copy; 2026 Small Business Inventory &amp; Sales &ndash; CIT234 Final Project</footer>
+
+<footer class="foot">
+    <div class="wrap">
+        <span><strong>Deevon Joseph</strong> &middot; AL2025016589 &middot; CIT234 Final Project</span>
+        <span><a href="README.md">README</a> &middot; <a href="https://github.com/deevonjoseph/small-business-inventory" target="_blank" rel="noopener">Source on GitHub</a></span>
+    </div>
+</footer>
+
+<!-- ============ Add-item dialog (replaces prompt()) ================ -->
+<dialog id="dlgAdd" aria-labelledby="dlgAddTitle">
+    <form id="formAdd" method="dialog">
+        <div class="dialog__head">
+            <h2 class="dialog__title" id="dlgAddTitle">Add item</h2>
+            <p class="dialog__sub">Appends a new node at the tail of the linked list &mdash; O(1).</p>
+        </div>
+        <div class="dialog__body">
+            <div class="field">
+                <label for="addName">Item name</label>
+                <input id="addName" name="name" autocomplete="off" maxlength="40" placeholder="e.g. Coffee Beans">
+            </div>
+            <div class="field">
+                <label for="addCat">Category</label>
+                <input id="addCat" name="category" autocomplete="off" maxlength="24" placeholder="e.g. Supply">
+            </div>
+            <div class="field-row">
+                <div class="field">
+                    <label for="addQty">Quantity</label>
+                    <input id="addQty" name="quantity" inputmode="numeric" placeholder="0">
+                </div>
+                <div class="field">
+                    <label for="addCost">Unit cost ($)</label>
+                    <input id="addCost" name="cost" inputmode="decimal" placeholder="0.00">
+                </div>
+            </div>
+            <p class="err" id="addErr"></p>
+        </div>
+        <div class="dialog__foot">
+            <button class="btn btn--quiet" type="button" data-close>Cancel</button>
+            <button class="btn" type="submit">Add to shelf</button>
+        </div>
+    </form>
+</dialog>
+
+<!-- ============ Record-sale dialog (replaces prompt()) ============= -->
+<dialog id="dlgSale" aria-labelledby="dlgSaleTitle">
+    <form id="formSale" method="dialog">
+        <div class="dialog__head">
+            <h2 class="dialog__title" id="dlgSaleTitle">Record a sale</h2>
+            <p class="dialog__sub">Pushes the sale onto the undo stack &mdash; O(1).</p>
+        </div>
+        <div class="dialog__body">
+            <div class="field">
+                <label for="saleItem">Item</label>
+                <select id="saleItem" name="item"></select>
+            </div>
+            <div class="field">
+                <label for="saleQty">Quantity sold</label>
+                <input id="saleQty" name="quantity" inputmode="numeric" value="1">
+            </div>
+            <p class="muted small" id="saleOnHand"></p>
+            <p class="err" id="saleErr"></p>
+        </div>
+        <div class="dialog__foot">
+            <button class="btn btn--quiet" type="button" data-close>Cancel</button>
+            <button class="btn btn--sale" type="submit">Complete sale</button>
+        </div>
+    </form>
+</dialog>
+
+<script>
+// Inventory page wiring. All heavy lifting lives in script.js so the
+// data structures stay in one auditable place.
+window.addEventListener('DOMContentLoaded', () => {
+    initPage();
+    renderInventoryPage();
+
+    document.getElementById('btnAdd').addEventListener('click', () => openAddDialog());
+    document.getElementById('btnRecordSale').addEventListener('click', () => openSaleDialog());
+    document.getElementById('btnUndo').addEventListener('click', undoSale);
+
+    document.getElementById('formAdd').addEventListener('submit', (e) => {
+        e.preventDefault();
+        submitAddForm();
+    });
+    document.getElementById('formSale').addEventListener('submit', (e) => {
+        e.preventDefault();
+        submitSaleForm();
+    });
+
+    // Any button marked data-close closes its dialog.
+    document.querySelectorAll('dialog [data-close]').forEach(b =>
+        b.addEventListener('click', () => b.closest('dialog').close()));
+
+    // Live "on hand" hint inside the sale dialog.
+    document.getElementById('saleItem').addEventListener('change', updateSaleHint);
+});
+</script>
 </body>
 </html>

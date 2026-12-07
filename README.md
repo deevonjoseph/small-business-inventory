@@ -48,9 +48,13 @@ small-business-inventory/
 ├── settings.html           Save / load state
 ├── style.css               Shared stylesheet
 ├── script.js               All data structures and logic (commented)
+├── fonts/                  Self-hosted WOFF2 fonts (no external CDN)
 ├── README.md               This file
+├── DESIGN.md               Design system: tokens, components, exceptions
 └── COMPLEXITY_ANALYSIS.md  Complexity analysis (Big O + sort comparison)
 ```
+
+See [`DESIGN.md`](DESIGN.md) for the design system behind the interface.
 
 ## How to Run
 

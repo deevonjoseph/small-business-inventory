@@ -1,0 +1,8 @@
+# Editor / OS noise
+Thumbs.db
+desktop.ini
+.DS_Store
+*~
+
+# Agent tooling state (internal design-session scaffolding)
+.impeccable/

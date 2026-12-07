@@ -1,87 +1,600 @@
-/* style.css – shared stylesheet for the multi-page UI */
+/* =====================================================================
+   Small Business Inventory & Sales — CIT234 Final Project
+   Shared stylesheet, multi-page UI.  Direction: "Shelf-Edge Tags".
+   ---------------------------------------------------------------------
+   The idea: the inventory table is a PLANOGRAM of printed shelf-edge
+   tags. Every quantity lives on a tag that is yellow while healthy and
+   flips to sale-red at the low-stock line. Regions are divided by flat
+   colour fields and hairlines — no boxes, no borders-around-cards.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1. FONTS — self-hosted (works on GitHub Pages and via file://)
+   --------------------------------------------------------------------- */
+@font-face {
+    font-family: 'Archivo';
+    src: url('fonts/archivo-400-latin.woff2') format('woff2');
+    font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+    font-family: 'Archivo';
+    src: url('fonts/archivo-500-latin.woff2') format('woff2');
+    font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+    font-family: 'Archivo';
+    src: url('fonts/archivo-600-latin.woff2') format('woff2');
+    font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+    font-family: 'Archivo';
+    src: url('fonts/archivo-700-latin.woff2') format('woff2');
+    font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+    font-family: 'Barlow Condensed';
+    src: url('fonts/barlow-condensed-500-latin.woff2') format('woff2');
+    font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+    font-family: 'Barlow Condensed';
+    src: url('fonts/barlow-condensed-600-latin.woff2') format('woff2');
+    font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+    font-family: 'Barlow Condensed';
+    src: url('fonts/barlow-condensed-700-latin.woff2') format('woff2');
+    font-weight: 700; font-style: normal; font-display: swap;
+}
+
+/* ---------------------------------------------------------------------
+   2. TOKENS
+   --------------------------------------------------------------------- */
+:root {
+    --cream:      #FAF7F0;   /* tag-stock ground (pinned brief) */
+    --surface:    #FFFFFF;   /* table surface                   */
+    --ink:        #16130E;   /* text + structure                */
+    --ink-2:      #3E3830;   /* secondary text  (~11:1)         */
+    --ink-3:      #5A5347;   /* tertiary text   (~7:1)          */
+    --yellow:     #F5C518;   /* committed header band + healthy */
+    --yellow-deep:#E0B010;
+    --red:        #C8102E;   /* sale red — low stock / warnings */
+    --red-deep:   #A20D25;
+    --line:       #E7E1D4;   /* hairline rule                   */
+    --line-2:     #D8D0BE;
+
+    --shadow-sm: 0 1px 0 rgba(22,19,14,.14), 0 2px 5px rgba(22,19,14,.08);
+    --shadow-md: 0 1px 0 rgba(22,19,14,.10), 0 10px 22px -8px rgba(22,19,14,.22);
+    --shadow-lg: 0 2px 0 rgba(22,19,14,.10), 0 24px 48px -18px rgba(22,19,14,.34);
+
+    --r:   3px;      /* small radius — tags are near-square */
+    --r-lg: 10px;
+    --maxw: 1120px;
+
+    --font-ui:      'Archivo', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    --font-display: 'Barlow Condensed', 'Archivo', system-ui, sans-serif;
+}
+
+/* ---------------------------------------------------------------------
+   3. BASE
+   --------------------------------------------------------------------- */
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     margin: 0;
-    font-size: 1rem;
-    background-color: #f4f6f9;
-    color: #333;
-    line-height: 1.6;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 16px;
+    line-height: 1.55;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
 }
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.5rem 1rem;
-    background-color: #2c3e50;
-    color: #fff;
+
+h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.01em; }
+p { margin: 0 0 .8rem; }
+a { color: inherit; }
+
+/* Numbers and prices always line up. */
+.num, .tag, .stat__value, .rank, table td.qty, .price { font-variant-numeric: tabular-nums; }
+
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+/* ---------------------------------------------------------------------
+   4. HEADER BAND — the sticky yellow shelf strip
+   --------------------------------------------------------------------- */
+.band {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--yellow);
+    box-shadow: 0 1px 0 rgba(22,19,14,.22);
 }
-header .logo {
-    font-size: 1.2rem;
-    font-weight: bold;
+.band__inner {
+    max-width: var(--maxw); margin: 0 auto; padding: 0 24px;
+    height: 62px;
+    display: flex; align-items: center; gap: 22px;
 }
-header .nav-links a {
-    color: #fff;
+.brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: -.01em;
+    text-transform: uppercase;
     text-decoration: none;
-    margin-left: 1rem;
-    padding: 0.5rem 0.8rem;
-    border-radius: 4px;
-    transition: background 0.2s;
+    color: var(--ink);
+    white-space: nowrap;
+    display: flex; align-items: baseline; gap: 8px;
 }
-header .nav-links a:hover {
-    background-color: #34495e;
+.brand__dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--ink); display: inline-block;
 }
-main {
-    max-width: 1000px;
-    margin: 2rem auto;
-    padding: 0 1rem;
+.brand small {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: .7rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    align-self: center;
 }
-.card {
-    background: #fff;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    padding: 1.5rem;
-    margin-bottom: 1.5rem;
+.tabs { margin-left: auto; display: flex; gap: 4px; }
+.tabs a {
+    font-weight: 600;
+    font-size: .86rem;
+    letter-spacing: .005em;
+    text-decoration: none;
+    color: var(--ink);
+    padding: 8px 14px;
+    border-radius: var(--r);
+    transition: background .16s ease, color .16s ease;
 }
+.tabs a:hover { background: rgba(22,19,14,.10); }
+.tabs a[aria-current="page"] {
+    background: var(--ink);
+    color: var(--yellow);
+}
+
+/* ---------------------------------------------------------------------
+   5. SUMMARY STRIP — one line shared by every page
+   --------------------------------------------------------------------- */
+.strip {
+    background: var(--cream);
+    border-bottom: 1px solid var(--line);
+}
+.strip__inner {
+    max-width: var(--maxw); margin: 0 auto; padding: 0 24px;
+    display: flex; flex-wrap: wrap; gap: 0;
+}
+.stat {
+    padding: 12px 22px 12px 0;
+    margin-right: 22px;
+    border-right: 1px solid var(--line);
+    display: flex; flex-direction: column; gap: 0;
+    min-width: 92px;
+}
+.stat:last-child { border-right: 0; }
+.stat__label {
+    font-size: .7rem;
+    font-weight: 600;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+}
+.stat__value {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.65rem;
+    line-height: 1.1;
+    color: var(--ink);
+}
+.stat--warn .stat__value { color: var(--red); }
+.stat--warn .stat__label { color: var(--red-deep); }
+
+/* ---------------------------------------------------------------------
+   6. TYPOGRAPHY BLOCKS
+   --------------------------------------------------------------------- */
+.page { padding: 34px 0 64px; }
+
+.title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2rem, 4.4vw, 3rem);
+    line-height: 1.02;
+    letter-spacing: -.015em;
+    text-transform: uppercase;
+}
+.lede {
+    max-width: 66ch;
+    color: var(--ink-2);
+    font-size: 1.02rem;
+    margin-top: 10px;
+}
+.section-title {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    letter-spacing: .01em;
+}
+.muted { color: var(--ink-2); }
+.small { font-size: .84rem; }
+
+/* ---------------------------------------------------------------------
+   7. BUTTONS
+   --------------------------------------------------------------------- */
 .btn {
-    display: inline-block;
-    background-color: #27ae60;
-    color: #fff;
-    border: none;
-    border-radius: 4px;
-    padding: 0.6rem 1.2rem;
-    margin: 0.3rem;
+    -webkit-appearance: none; appearance: none;
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: .87rem;
+    letter-spacing: .01em;
+    border: 0;
+    border-radius: var(--r);
+    padding: 10px 16px;
     cursor: pointer;
-    font-size: 0.95rem;
-    transition: background 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+    text-decoration: none;
+    background: var(--ink); color: var(--cream);
+    box-shadow: var(--shadow-sm);
+    transition: transform .1s ease, background .16s ease, box-shadow .16s ease;
 }
-.btn:hover {
-    background-color: #219150;
+.btn:hover { background: #2b2519; }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+
+.btn--sale { background: var(--red); color: #fff; }
+.btn--sale:hover { background: var(--red-deep); }
+
+.btn--ghost {
+    background: transparent;
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1.5px var(--ink);
 }
-.output {
-    margin-top: 1rem;
-    padding: 0.8rem;
-    background-color: #f0f0f0;
-    border-radius: 4px;
-    white-space: pre-wrap;
-    font-family: Consolas, monospace;
+.btn--ghost:hover { background: rgba(22,19,14,.08); }
+
+.btn--quiet {
+    background: transparent; color: var(--ink-2);
+    box-shadow: inset 0 0 0 1.5px var(--line-2);
 }
-footer {
-    text-align: center;
-    color: #777;
-    font-size: 0.9rem;
-    margin-top: 3rem;
-    padding: 1rem 0;
+.btn--quiet:hover { background: rgba(22,19,14,.05); color: var(--ink); }
+
+.btn:disabled { opacity: .42; cursor: not-allowed; box-shadow: none; }
+.btn[disabled]:hover { background: var(--ink); }
+.btn--sale[disabled]:hover { background: var(--red); }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+/* ---------------------------------------------------------------------
+   8. SHELF-EDGE TAGS
+   --------------------------------------------------------------------- */
+.tag {
+    display: inline-flex; align-items: baseline; gap: 3px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.32rem;
+    line-height: 1;
+    padding: 5px 12px 6px;
+    border-radius: var(--r) var(--r) 7px 7px;
+    background: var(--yellow);
+    color: var(--ink);
+    box-shadow: 0 1px 0 rgba(22,19,14,.20), 0 3px 6px -2px rgba(22,19,14,.24);
+    white-space: nowrap;
 }
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 1rem;
+.tag .tag__unit {
+    font-family: var(--font-ui);
+    font-weight: 600; font-size: .7rem; letter-spacing: .1em;
+    text-transform: uppercase; opacity: .8;
 }
-th, td {
-    border: 1px solid #ccc;
-    padding: 0.5rem;
+.tag--low { background: var(--red); color: #fff; }
+.tag--low .tag__unit { opacity: .82; }
+
+/* a wider "price-plate" tag used on the overview planogram */
+.plate {
+    position: relative;
+    background: var(--yellow);
+    color: var(--ink);
+    border-radius: var(--r) var(--r) 9px 9px;
+    padding: 12px 14px 14px;
+    box-shadow: var(--shadow-md);
+    display: flex; flex-direction: column; gap: 2px;
+    overflow: hidden;
+}
+.plate::before {
+    content: "";
+    position: absolute; inset: 5px 5px auto 5px; height: 2px;
+    background: rgba(22,19,14,.16);
+    border-radius: 2px;
+}
+.plate--low { background: var(--red); color: #fff; }
+.plate--low::before { background: rgba(255,255,255,.35); }
+.plate__name { font-weight: 600; font-size: .86rem; margin-top: 6px; }
+.plate__cat {
+    font-size: .7rem; letter-spacing: .12em; text-transform: uppercase;
+    opacity: .82;
+}
+.plate__qty {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: 2.5rem; line-height: .95; margin-top: 2px;
+}
+.plate__qty small {
+    font-family: var(--font-ui); font-size: .7rem; font-weight: 600;
+    letter-spacing: .1em; text-transform: uppercase; opacity: .8; margin-left: 4px;
+}
+
+/* ---------------------------------------------------------------------
+   9. SURFACES / PANELS
+   --------------------------------------------------------------------- */
+.panel {
+    background: var(--surface);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+}
+.panel__head {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+}
+.panel__head .section-title { margin-right: auto; }
+.panel__body { padding: 18px 20px; }
+.panel + .panel { margin-top: 22px; }
+
+.grid { display: grid; gap: 22px; }
+.grid--2 { grid-template-columns: 1fr 1fr; }
+.grid--sidebar { grid-template-columns: minmax(0, 2.1fr) minmax(280px, 1fr); }
+
+/* ---------------------------------------------------------------------
+   10. PLANOGRAM TABLE
+   --------------------------------------------------------------------- */
+.planogram { width: 100%; border-collapse: collapse; background: var(--surface); }
+.planogram th {
     text-align: left;
+    font-size: .7rem; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--ink-3);
+    padding: 11px 16px;
+    border-bottom: 1.5px solid var(--ink);
+    white-space: nowrap;
 }
-th {
-    background-color: #eaeaea;
+.planogram td {
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+}
+.planogram tbody tr:last-child td { border-bottom: 0; }
+.planogram tbody tr { transition: background .15s ease; }
+.planogram tbody tr:hover { background: #FBF9F3; }
+.planogram tbody tr.is-low { background: rgba(200,16,46,.045); }
+.planogram tbody tr.is-low:hover { background: rgba(200,16,46,.075); }
+
+.rank {
+    font-family: var(--font-display); font-weight: 600;
+    font-size: 1.05rem; color: var(--ink-3);
+    width: 1%; white-space: nowrap;
+}
+.item__name { font-weight: 600; }
+.item__cat {
+    font-size: .72rem; font-weight: 600; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--ink-3); margin-top: 1px;
+}
+.price { font-weight: 600; }
+.actions { text-align: right; white-space: nowrap; }
+.empty {
+    padding: 40px 20px; text-align: center; color: var(--ink-3);
+    font-size: .95rem;
+}
+
+/* ---------------------------------------------------------------------
+   11. LEGEND / STRUCTURE CALLOUTS
+   --------------------------------------------------------------------- */
+.legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.card {
+    background: var(--surface);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-sm);
+    padding: 18px;
+}
+.card__name { font-family: var(--font-display); font-size: 1.35rem; text-transform: uppercase; }
+.card__cat {
+    font-size: .72rem; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--red); margin-top: 4px;
+}
+.card p { color: var(--ink-2); font-size: .9rem; margin: 9px 0 0; }
+.card .complexity {
+    display: inline-block; margin-top: 12px;
+    font-family: var(--font-display); font-weight: 600; font-size: .95rem;
+    background: var(--cream); padding: 3px 9px; border-radius: var(--r);
+    color: var(--ink);
+}
+
+/* activity log + undo panel */
+.log { list-style: none; margin: 0; padding: 0; }
+.log li {
+    padding: 9px 0; border-bottom: 1px dashed var(--line);
+    display: flex; gap: 10px; align-items: baseline; font-size: .89rem;
+}
+.log li:last-child { border-bottom: 0; }
+.log__time { color: var(--ink-3); font-size: .74rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.log__msg { color: var(--ink); }
+
+.stack-list { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+.stack-list li {
+    counter-increment: s;
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 10px; border-radius: var(--r);
+    font-size: .87rem;
+}
+.stack-list li:first-child {
+    background: var(--yellow);
+    box-shadow: var(--shadow-sm);
+}
+.stack-list li::before {
+    content: "TOP";
+    font-size: .7rem; font-weight: 700; letter-spacing: .08em;
+    color: var(--ink-3); width: 34px;
+}
+.stack-list li:first-child::before { color: rgba(22,19,14,.62); }
+.stack-list li:not(:first-child)::before { content: "↓"; width: 30px; text-align: center; color: var(--ink-3); }
+.stack-empty { color: var(--ink-3); font-size: .9rem; padding: 6px 0; }
+
+/* ---------------------------------------------------------------------
+   12. DIALOGS (replace prompt()) + TOASTS (replace alert())
+   --------------------------------------------------------------------- */
+dialog {
+    border: 0; border-radius: var(--r-lg);
+    padding: 22px; width: min(460px, calc(100vw - 32px));
+    box-shadow: var(--shadow-lg);
+    background: var(--surface); color: var(--ink);
+    font-family: var(--font-ui);
+}
+dialog::backdrop { background: rgba(22,19,14,.46); }
+.dialog__head {
+    padding: 0;
+}
+.dialog__title {
+    font-family: var(--font-display); font-size: 1.55rem;
+    text-transform: uppercase; letter-spacing: .01em;
+}
+.dialog__sub { color: var(--ink-2); font-size: .88rem; margin-top: 2px; }
+.dialog__body { padding: 14px 0 0; }
+.dialog__foot {
+    padding: 16px 0 0;
+    display: flex; gap: 10px; justify-content: flex-end;
+}
+.field { margin-bottom: 13px; }
+.field label {
+    display: block; font-size: .72rem; font-weight: 700;
+    letter-spacing: .11em; text-transform: uppercase; color: var(--ink-3);
+    margin-bottom: 5px;
+}
+.field input, .field select {
+    width: 100%; font: inherit; font-size: .95rem;
+    padding: 10px 12px; border-radius: var(--r);
+    border: 1.5px solid var(--line-2); background: var(--cream); color: var(--ink);
+}
+.field input:focus, .field select:focus {
+    outline: 0; border-color: var(--ink); background: #fff;
+}
+.field-row { display: flex; gap: 12px; }
+.field-row .field { flex: 1; }
+dialog .err {
+    color: var(--red); font-size: .82rem; font-weight: 600;
+    margin: 0 0 6px; min-height: 1em;
+}
+
+/* toast stack */
+.toasts {
+    position: fixed; right: 18px; bottom: 18px; z-index: 60;
+    display: flex; flex-direction: column; gap: 10px; align-items: flex-end;
+    pointer-events: none;
+}
+.toast {
+    pointer-events: auto;
+    background: var(--ink); color: var(--cream);
+    padding: 11px 16px; border-radius: var(--r);
+    box-shadow: var(--shadow-md);
+    font-size: .9rem; font-weight: 500;
+    max-width: 360px;
+    display: flex; align-items: baseline; gap: 10px;
+    animation: toast-in .26s cubic-bezier(.2,.8,.2,1) both;
+}
+.toast::before {
+    content: ""; flex: 0 0 auto; width: 10px; height: 10px;
+    border-radius: 2px; background: var(--yellow); transform: translateY(1px);
+}
+.toast--err::before { background: var(--red); }
+.toast--ok::before  { background: var(--yellow); }
+.toast--out { animation: toast-out .2s ease forwards; }
+@keyframes toast-in  { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes toast-out { to   { opacity: 0; transform: translateY(6px); } }
+
+/* ---------------------------------------------------------------------
+   13. ALGORITHM RACE (selection vs bubble)
+   --------------------------------------------------------------------- */
+.race { display: grid; grid-template-columns: 1fr 1fr; column-gap: 44px; position: relative; }
+.race::before {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 50%;
+    width: 1px; margin-left: -.5px; background: var(--line);
+}
+.race__card { padding: 0; }
+.race__head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.race__name { font-family: var(--font-display); font-size: 1.3rem; text-transform: uppercase; }
+.race__bigo { margin-left: auto; font-size: .78rem; font-weight: 700; letter-spacing: .03em; color: var(--ink-3); }
+.race__metrics { display: flex; gap: 22px; margin-top: 12px; }
+.metric__value {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: 2rem; line-height: 1; font-variant-numeric: tabular-nums;
+}
+.metric__label {
+    font-size: .7rem; font-weight: 700; letter-spacing: .11em;
+    text-transform: uppercase; color: var(--ink-3); margin-top: 3px;
+}
+.race__card--sel .metric__value { color: #8a6a00; }
+.race__bar {
+    height: 6px; border-radius: 6px; background: rgba(22,19,14,.10);
+    margin-top: 14px; overflow: hidden;
+}
+.race__bar > span {
+    display: block; height: 100%; width: 0;
+    background: var(--ink); border-radius: 6px;
+    transition: width .12s linear;
+}
+.race__card--sel .race__bar > span { background: var(--yellow-deep); }
+.race__verdict {
+    margin-top: 18px; padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: .95rem; font-weight: 600;
+}
+
+/* ---------------------------------------------------------------------
+   14. FOOTER
+   --------------------------------------------------------------------- */
+.foot {
+    border-top: 1px solid var(--line);
+    margin-top: 30px; padding: 22px 0 40px;
+    color: var(--ink-3); font-size: .82rem;
+}
+.foot .wrap { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; }
+.foot strong { color: var(--ink-2); }
+.foot a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---------------------------------------------------------------------
+   15. RESPONSIVE
+   --------------------------------------------------------------------- */
+@media (max-width: 900px) {
+    .grid--sidebar { grid-template-columns: 1fr; }
+    .legend { grid-template-columns: 1fr; }
+    .race { grid-template-columns: 1fr; column-gap: 0; row-gap: 20px; }
+    .race::before { display: none; }
+    .race__card:last-child { padding-top: 20px; border-top: 1px solid var(--line); }
+}
+@media (max-width: 720px) {
+    .band__inner { height: auto; padding: 10px 16px; flex-wrap: wrap; gap: 8px 10px; }
+    .brand { font-size: 1.05rem; gap: 6px; }
+    .brand small { font-size: .7rem; }
+    .tabs { margin-left: 0; width: 100%; flex-wrap: wrap; gap: 2px; }
+    .tabs a { padding: 7px 10px; font-size: .8rem; white-space: nowrap; }
+    .wrap { padding: 0 18px; }
+    .strip__inner { padding: 0 18px; }
+    .stat { padding: 10px 16px 10px 0; margin-right: 16px; min-width: 78px; }
+    .stat__value { font-size: 1.4rem; }
+    .grid--2 { grid-template-columns: 1fr; }
+
+    /* stack the planogram into shelf cards */
+    .planogram thead { display: none; }
+    .planogram, .planogram tbody, .planogram tr, .planogram td { display: block; width: 100%; }
+    .planogram tbody tr {
+        position: relative;
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--line);
+    }
+    .planogram td { border: 0; padding: 2px 0; }
+    .planogram td.rank { position: absolute; top: 12px; right: 14px; }
+    .planogram td.actions { text-align: left; padding-top: 8px; }
+    .planogram .tag { margin-top: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
 }
