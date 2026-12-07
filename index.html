@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home – Small Business Inventory & Sales</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<header>
+    <div class="logo">Small Business <span style="color:#2ecc71;">Inventory</span> &amp; Sales</div>
+    <nav class="nav-links">
+        <a href="inventory.html">Inventory</a>
+        <a href="report.html">Low-Stock Report</a>
+        <a href="settings.html">Settings</a>
+    </nav>
+</header>
+
+<main>
+    <section class="card">
+        <h1>Welcome</h1>
+        <p>This system helps a small shop move from pen and paper to a simple
+           digital tool for stock and sales, with <strong>undo for the last sale</strong>
+           and a <strong>sorted low-stock report</strong>.</p>
+        <p>Choose an option from the top navigation:</p>
+        <ul>
+            <li><strong>Inventory</strong> &ndash; add items, record sales, undo the last sale</li>
+            <li><strong>Low-Stock Report</strong> &ndash; see items sorted by quantity (lowest first)</li>
+            <li><strong>Settings</strong> &ndash; save or load your data</li>
+        </ul>
+    </section>
+
+    <section class="card">
+        <h2>Data Structures Used</h2>
+        <ul>
+            <li><strong>Doubly Linked List</strong> &ndash; stores the inventory items
+                (append in O(1), search and remove in O(n), can be traversed forward/backward).</li>
+            <li><strong>Stack (LIFO)</strong> &ndash; undo history for the last sale
+                (push on each sale, pop to undo &ndash; both O(1)).</li>
+            <li><strong>Selection Sort</strong> &ndash; sorts items by quantity for the
+                low-stock report (O(n&sup2;), compared against bubble sort in the analysis).</li>
+        </ul>
+        <p><em>Your data is saved automatically in the browser's localStorage.</em></p>
+    </section>
+</main>
+<footer>&copy; 2026 Small Business Inventory &amp; Sales &ndash; CIT234 Final Project</footer>
+</body>
+</html>

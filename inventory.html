@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventory – Small Business Inventory & Sales</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+<script>
+// Wire up the three inventory actions once the page has loaded.
+window.addEventListener('DOMContentLoaded', () => {
+    initPage();
+    document.getElementById('btnAdd').addEventListener('click', addItem);
+    document.getElementById('btnRecordSale').addEventListener('click', recordSale);
+    document.getElementById('btnUndo').addEventListener('click', undoSale);
+});
+</script>
+</head>
+<body>
+<header>
+    <div class="logo">Small Business <span style="color:#2ecc71;">Inventory</span> &amp; Sales</div>
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="report.html">Low-Stock Report</a>
+        <a href="settings.html">Settings</a>
+    </nav>
+</header>
+
+<main>
+    <section class="card">
+        <h1>Inventory Management</h1>
+        <p>The table below is rendered by walking the doubly linked list from head to tail.</p>
+        <table>
+            <thead>
+                <tr><th>Item</th><th>Qty</th><th>Cost</th></tr>
+            </thead>
+            <tbody id="inventoryTableBody"></tbody>
+        </table>
+        <div style="margin-top:1rem;">
+            <button class="btn" id="btnAdd">Add Item</button>
+            <button class="btn" id="btnRecordSale" style="background:#2980b9;">Record Sale</button>
+            <button class="btn" id="btnUndo" style="background:#c0392b;">Undo Last Sale</button>
+        </div>
+        <div id="output" class="output"></div>
+    </section>
+</main>
+<footer>&copy; 2026 Small Business Inventory &amp; Sales &ndash; CIT234 Final Project</footer>
+</body>
+</html>

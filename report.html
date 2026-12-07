@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Low-Stock Report – Small Business Inventory & Sales</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+<script>
+// Build the report and the algorithm comparison when the page loads.
+window.addEventListener('DOMContentLoaded', () => {
+    initPage();
+
+    // 1) Main low-stock report (selection sort, O(n²))
+    const reportText = generateReport();
+    document.getElementById('report').textContent = reportText;
+
+    // Fill the sorted table (same order as the report).
+    const arr = selectionSort(inventory.toArray().map(n => ({ ...n })));
+    const tbody = document.getElementById('reportTable');
+    arr.forEach((it, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${idx + 1}</td><td>${it.name}</td><td>${it.quantity}</td><td>$${it.cost.toFixed(2)}</td>`;
+        tbody.appendChild(tr);
+    });
+
+    // 2) Selection vs bubble comparison (required by the rubric).
+    document.getElementById('algoCompare').textContent = compareSortingAlgorithms();
+});
+</script>
+</head>
+<body>
+<header>
+    <div class="logo">Small Business <span style="color:#2ecc71;">Inventory</span> &amp; Sales</div>
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="inventory.html">Inventory</a>
+        <a href="settings.html">Settings</a>
+    </nav>
+</header>
+
+<main>
+    <section class="card">
+        <h1>Low-Stock Report</h1>
+        <p>Items are sorted by quantity (lowest first) using <strong>selection sort</strong>
+           on a copy of the linked list.</p>
+        <table>
+            <thead>
+                <tr><th>#</th><th>Item</th><th>Qty</th><th>Cost</th></tr>
+            </thead>
+            <tbody id="reportTable"></tbody>
+        </table>
+        <pre id="report" style="white-space:pre-wrap;background:#f0f0f0;padding:0.8rem;border-radius:4px;"></pre>
+    </section>
+
+    <section class="card">
+        <h2>Algorithm Comparison</h2>
+        <p>The same inventory is sorted with <strong>both</strong> algorithms required for
+           the complexity analysis (selection sort vs bubble sort).</p>
+        <pre id="algoCompare" style="white-space:pre-wrap;background:#f0f0f0;padding:0.8rem;border-radius:4px;"></pre>
+        <button class="btn" onclick="location.reload()">Refresh Report</button>
+    </section>
+</main>
+<footer>&copy; 2026 Small Business Inventory &amp; Sales &ndash; CIT234 Final Project</footer>
+</body>
+</html>

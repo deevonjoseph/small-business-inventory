@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings – Small Business Inventory & Sales</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+<script>
+// Wire up save / load once the page has loaded.
+window.addEventListener('DOMContentLoaded', () => {
+    initPage();
+    document.getElementById('btnSave').addEventListener('click', saveState);
+    document.getElementById('btnLoad').addEventListener('click', loadState);
+});
+</script>
+</head>
+<body>
+<header>
+    <div class="logo">Small Business <span style="color:#2ecc71;">Inventory</span> &amp; Sales</div>
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="inventory.html">Inventory</a>
+        <a href="report.html">Low-Stock Report</a>
+    </nav>
+</header>
+
+<main>
+    <section class="card">
+        <h1>Settings</h1>
+        <p>Save or load your inventory data, which is stored in the browser's localStorage.</p>
+        <div style="margin-top:1rem;">
+            <button class="btn" id="btnSave">Save State</button>
+            <button class="btn" id="btnLoad" style="background:#2980b9;">Load State</button>
+        </div>
+        <div id="output" class="output"></div>
+        <p><small>The data is also saved automatically after every action, so nothing is
+           lost if you close the page. Use <em>Load State</em> to restore a previously
+           saved snapshot.</small></p>
+    </section>
+</main>
+<footer>&copy; 2026 Small Business Inventory &amp; Sales &ndash; CIT234 Final Project</footer>
+</body>
+</html>
