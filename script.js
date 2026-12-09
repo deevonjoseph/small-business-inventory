@@ -277,6 +277,7 @@ let inventory = new InventoryList();  // the doubly linked list
 let undoStack = new UndoStack();      // the LIFO undo stack
 let activity  = [];                   // [{t, msg}] recent actions
 let timestamp = 0;                    // counter stamped onto undo records
+let pendingRemove = null;             // item name awaiting remove confirmation
 
 /* =====================================================================
  * 5. PERSISTENCE - browser localStorage
@@ -314,11 +315,12 @@ function seedSample() {
     activity  = [];
     timestamp = 0;
     inventory.append('Coffee Beans', 'Supply', 12, 8.5);
-    inventory.append('Milk',         'Dairy',   3, 1.45);
-    inventory.append('Bread',        'Bakery',  7, 2.1);
-    inventory.append('Sugar',        'Supply', 15, 0.95);
-    inventory.append('Tea Bags',     'Supply', 20, 1.2);
-    activity.unshift({ t: Date.now(), msg: 'Started with 5 sample products.' });
+    inventory.append('Milk',         'Dairy',   4, 1.45);
+    inventory.append('Bread',        'Bakery', 30, 2.1);
+    inventory.append('Sugar',        'Supply',  2, 0.95);
+    inventory.append('Tea Bags',     'Supply',  8, 1.2);
+    inventory.append('Rice',         'Grocery', 20, 3.75);
+    activity.unshift({ t: Date.now(), msg: 'Started with 6 sample products.' });
     saveData();
 }
 
@@ -491,21 +493,39 @@ function inventoryRowHtml(n, rank) {
         '<td><span class="tag' + (low ? ' tag--low' : '') + '">' + n.quantity +
             '<span class="tag__unit">on hand</span></span></td>' +
         '<td class="price">$' + n.cost.toFixed(2) + '</td>' +
-        '<td class="actions"><button class="btn btn--ghost" type="button" ' +
-            'data-sell="' + escapeHtml(n.name) + '">Sell</button></td>' +
+        '<td class="actions"><div class="row-actions">' +
+            '<button class="btn btn--ghost" type="button" data-sell="' + escapeHtml(n.name) + '">Sell</button>' +
+            '<button class="btn btn--danger" type="button" data-remove="' + escapeHtml(n.name) + '">Remove</button>' +
+        '</div></td>' +
     '</tr>';
 }
 
-/** Repaint the inventory table and wire its per-row Sell buttons. Time: O(n). */
+/** Repaint the inventory table and wire its per-row Sell/Remove buttons. Time: O(n). */
 function renderInventoryTable() {
     const tbody = $('inventoryTableBody');
     if (!tbody) return;
-    const nodes = inventory.toArray();
+    const input = $('itemSearch');
+    const term = input ? input.value.trim().toLowerCase() : '';
+    // Keep each node's shelf position so the # column stays stable while filtering.
+    const all = inventory.toArray().map((n, i) => ({ n, pos: i + 1 }));
+    // Filter by name or category when a search term is present (O(n)).
+    const shown = term
+        ? all.filter(r => (r.n.name + ' ' + r.n.category).toLowerCase().indexOf(term) !== -1)
+        : all;
     const empty = $('inventoryEmpty');
-    if (empty) empty.hidden = nodes.length > 0;
-    tbody.innerHTML = nodes.map((n, i) => inventoryRowHtml(n, i + 1)).join('');
+    if (empty) {
+        empty.hidden = shown.length > 0;
+        if (!shown.length) {
+            empty.innerHTML = all.length
+                ? 'No items match &ldquo;' + escapeHtml(term) + '&rdquo;.'
+                : 'No items yet. Use <strong>+ Add item</strong> to stock the shelf.';
+        }
+    }
+    tbody.innerHTML = shown.map(r => inventoryRowHtml(r.n, r.pos)).join('');
     tbody.querySelectorAll('button[data-sell]').forEach(b =>
         b.addEventListener('click', () => openSaleDialog(b.getAttribute('data-sell'))));
+    tbody.querySelectorAll('button[data-remove]').forEach(b =>
+        b.addEventListener('click', () => openRemoveDialog(b.getAttribute('data-remove'))));
 }
 
 /** Full repaint of the inventory page. */
@@ -655,10 +675,47 @@ function undoSale() {
     if (undoStack.isEmpty()) { toast('Nothing to undo.', 'err'); return; }
     const last = undoStack.pop();                       // O(1)
     const node = inventory.find(last.itemName);         // O(n)
-    if (node) node.quantity += last.quantitySold;
+    if (!node) {
+        // The item was removed after the sale, so there is nothing to restore.
+        addActivity('Could not undo sale of ' + last.itemName + ': no longer on the shelf.');
+        if ($('inventoryTableBody')) renderInventoryPage();
+        toast('Cannot undo: "' + last.itemName + '" was removed.', 'err');
+        return;
+    }
+    node.quantity += last.quantitySold;
     addActivity('Undid sale of ' + last.quantitySold + ' x ' + last.itemName + '.');
     if ($('inventoryTableBody')) renderInventoryPage();
     toast('Undid sale of ' + last.quantitySold + ' x ' + last.itemName + '.', 'ok');
+}
+
+/** Open the remove-item confirmation dialog for the given name. */
+function openRemoveDialog(name) {
+    const dlg = $('dlgRemove');
+    if (!dlg) return;
+    pendingRemove = name;
+    setText('removeSub', 'Remove "' + name + '" from the shelf?');
+    const err = $('removeErr');
+    if (err) err.textContent = '';
+    dlg.showModal();
+}
+
+/**
+ * Remove an item from the doubly linked list.
+ * Time: O(n) to find the node + O(1) to unlink it with prev/next pointers.
+ */
+function submitRemoveForm() {
+    if (!pendingRemove) return;
+    const name = pendingRemove;
+    if (!inventory.remove(name)) {                      // O(n) find + O(1) unlink
+        const err = $('removeErr');
+        if (err) err.textContent = 'That item is no longer on the shelf.';
+        return;
+    }
+    pendingRemove = null;
+    addActivity('Removed ' + name + ' from the shelf.');
+    $('dlgRemove').close();
+    renderInventoryPage();
+    toast('Removed "' + name + '".', 'ok');
 }
 
 /**

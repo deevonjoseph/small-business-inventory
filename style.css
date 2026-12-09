@@ -260,11 +260,29 @@ a { color: inherit; }
 }
 .btn--quiet:hover { background: rgba(22,19,14,.05); color: var(--ink); }
 
+.btn--danger {
+    background: transparent; color: var(--red);
+    box-shadow: inset 0 0 0 1.5px var(--red);
+}
+.btn--danger:hover { background: rgba(200,16,46,.10); color: var(--red-deep); }
+
 .btn:disabled { opacity: .42; cursor: not-allowed; box-shadow: none; }
 .btn[disabled]:hover { background: var(--ink); }
 .btn--sale[disabled]:hover { background: var(--red); }
 
 .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+.search input {
+    font-family: var(--font-ui);
+    font-size: .9rem;
+    padding: 9px 12px;
+    border-radius: var(--r);
+    border: 1.5px solid var(--line-2);
+    background: var(--cream);
+    color: var(--ink);
+    min-width: 240px;
+}
+.search input:focus { outline: 0; border-color: var(--ink); background: #fff; }
 
 /* ---------------------------------------------------------------------
    8. SHELF-EDGE TAGS
@@ -380,6 +398,7 @@ a { color: inherit; }
 }
 .price { font-weight: 600; }
 .actions { text-align: right; white-space: nowrap; }
+.row-actions { display: inline-flex; gap: 8px; }
 .empty {
     padding: 40px 20px; text-align: center; color: var(--ink-3);
     font-size: .95rem;

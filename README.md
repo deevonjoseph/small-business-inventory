@@ -18,6 +18,8 @@ digital system for stock and sales, with **undo for the last sale** and a
 |---------|-------------|
 | **Add Item** | Adds a new product (name, category, quantity, cost) to the inventory. |
 | **Record Sale** | Picks an item, validates the quantity against current stock, reduces the quantity, and records the sale for undo. |
+| **Search** | Filters the shelf by item name or category as you type (a linear scan of the list). |
+| **Remove Item** | Removes an item from the linked list: an O(n) search followed by an O(1) unlink. |
 | **Undo Last Sale** | Pops the most recent sale from the undo stack and restores the quantity. |
 | **Low-Stock Report** | Sorts all items by quantity (lowest first) and displays them. |
 | **Save / Load State** | Persists the inventory and undo history in the browser's `localStorage`. |

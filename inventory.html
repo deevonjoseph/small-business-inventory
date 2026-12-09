@@ -46,6 +46,9 @@
     <section class="panel">
         <div class="panel__head">
             <h2 class="section-title">Items on hand</h2>
+            <div class="search">
+                <input id="itemSearch" type="search" placeholder="Find by name or category…" aria-label="Find an item" autocomplete="off">
+            </div>
         </div>
         <table class="planogram">
             <thead>
@@ -54,7 +57,7 @@
                     <th>Item</th>
                     <th>On hand</th>
                     <th>Unit cost</th>
-                    <th class="actions">Sell</th>
+                    <th class="actions">Actions</th>
                 </tr>
             </thead>
             <tbody id="inventoryTableBody"></tbody>
@@ -156,6 +159,24 @@
     </form>
 </dialog>
 
+<!-- ============ Remove-item dialog ================================= -->
+<dialog id="dlgRemove" aria-labelledby="dlgRemoveTitle">
+    <form id="formRemove" method="dialog">
+        <div class="dialog__head">
+            <h2 class="dialog__title" id="dlgRemoveTitle">Remove item</h2>
+            <p class="dialog__sub" id="removeSub">Take this item off the shelf.</p>
+        </div>
+        <div class="dialog__body">
+            <p class="muted small">This removes the item from the inventory. The action cannot be undone.</p>
+            <p class="err" id="removeErr"></p>
+        </div>
+        <div class="dialog__foot">
+            <button class="btn btn--quiet" type="button" data-close>Cancel</button>
+            <button class="btn btn--danger" type="submit">Remove item</button>
+        </div>
+    </form>
+</dialog>
+
 <script>
 // Inventory page wiring. All heavy lifting lives in script.js so the
 // data structures stay in one auditable place.
@@ -175,6 +196,13 @@ window.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
         submitSaleForm();
     });
+    document.getElementById('formRemove').addEventListener('submit', (e) => {
+        e.preventDefault();
+        submitRemoveForm();
+    });
+
+    // Search filters the table live as the user types (case-insensitive).
+    document.getElementById('itemSearch').addEventListener('input', renderInventoryTable);
 
     // Any button marked data-close closes its dialog.
     document.querySelectorAll('dialog [data-close]').forEach(b =>

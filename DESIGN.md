@@ -158,5 +158,6 @@ These are intentional, and each is narrow.
   `script.js`, 7 local `.woff2`); zero external requests; no console errors.
 - No `prompt()` / `alert()` / `confirm()` anywhere in `script.js`.
 - Desktop (1440×900) and mobile (390×844) verified across all four pages.
-- Race verified: selection sort 15 comparisons / 5 swaps; bubble sort 15
-  comparisons / 7 swaps on the 6-item demo shelf.
+- Race verified: selection sort 15 comparisons / 5 swaps; bubble sort 14
+  comparisons / 7 swaps on the 6-item demo shelf (bubble's early-exit flag
+  skips the final pass once the data is already in order).
